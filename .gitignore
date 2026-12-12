@@ -1,0 +1,18 @@
+# Audio y video pesados: no van al repo (respaldo aparte)
+*.m4a
+*.mp4
+*.wav
+*.mp3
+*.flac
+*.aif
+*.aiff
+*.sesx.bak
+# Sesiones y caché de Audition
+*.pkf
+*.cfa
+Adobe Audition Cache Files/
+# Varios
+.env
+~$*
+Thumbs.db
+desktop.ini
