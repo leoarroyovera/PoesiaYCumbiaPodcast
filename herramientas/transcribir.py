@@ -1,17 +1,40 @@
-"""Transcribe audios del podcast con faster-whisper (CPU), con minutaje.
+"""Transcribe audios del podcast con faster-whisper, con minutaje.
 
 Uso:
-    python herramientas/transcribir.py <audio o carpeta> <carpeta de salida> [--modelo small]
+    python herramientas/transcribir.py <audio o carpeta> <carpeta de salida> [--modelo small] [--cpu]
 
 Escribe un .txt por audio con líneas "[mm:ss] texto". Si el .txt ya existe, lo salta.
 Decodifica con ffmpeg (la versión instalada de PyAV choca con faster-whisper al abrir archivos).
+
+GPU: usa CUDA si está disponible (requiere `pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"`);
+si no, cae a CPU. Con 4 GB de VRAM caben hasta large-v3 en int8_float16.
 """
 import argparse
 import os
 import subprocess
+import sys
 
-import numpy as np
-from faster_whisper import WhisperModel
+
+def _registrar_dlls_cuda():
+    """En Windows, agrega al PATH de DLLs las bibliotecas CUDA instaladas por pip (paquetes nvidia-*)."""
+    if sys.platform != "win32":
+        return
+    try:
+        import nvidia
+    except ImportError:
+        return
+    for base in nvidia.__path__:
+        for sub in ("cublas", "cudnn"):
+            bin_dir = os.path.join(base, sub, "bin")
+            if os.path.isdir(bin_dir):
+                os.add_dll_directory(bin_dir)
+                os.environ["PATH"] = bin_dir + os.pathsep + os.environ["PATH"]
+
+
+_registrar_dlls_cuda()
+
+import numpy as np  # noqa: E402
+from faster_whisper import WhisperModel  # noqa: E402
 
 FFMPEG = os.environ.get("FFMPEG", "C:/Users/Usuario/Downloads/Utils/ffmpeg/ffmpeg")
 EXTENSIONES = (".m4a", ".mp3", ".wav", ".flac", ".aac", ".ogg")
@@ -30,6 +53,7 @@ def main():
     p.add_argument("entrada")
     p.add_argument("salida")
     p.add_argument("--modelo", default="small")
+    p.add_argument("--cpu", action="store_true", help="forzar CPU aunque haya GPU")
     a = p.parse_args()
 
     if os.path.isdir(a.entrada):
@@ -38,7 +62,15 @@ def main():
         audios = [a.entrada]
     os.makedirs(a.salida, exist_ok=True)
 
-    modelo = WhisperModel(a.modelo, device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
+    modelo = None
+    if not a.cpu:
+        try:
+            modelo = WhisperModel(a.modelo, device="cuda", compute_type="int8_float16")
+            print("usando GPU (cuda)", flush=True)
+        except Exception as e:  # sin GPU o sin DLLs: seguimos en CPU
+            print(f"GPU no disponible ({e}); usando CPU", flush=True)
+    if modelo is None:
+        modelo = WhisperModel(a.modelo, device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
     for audio in audios:
         destino = os.path.join(a.salida, os.path.splitext(os.path.basename(audio))[0] + ".txt")
         if os.path.exists(destino):

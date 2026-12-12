@@ -11,7 +11,7 @@
 | 6 | Tradiciones | Episodios/06.m4a | 28:51 | ¿Querías un verso alejandrino? | Fiestas Patrias con el profe Carrillo por Zoom: la cueca de Kurt Collins y Carlos Cáceres (1817), la bandera en el hoyo. Remate: el profe juega la carta del viejito. |
 | 7 | Nano Stern | Episodios/07.m4a | 23:50 | ¿Querías una décima espinela? | "Grandes poetas de la música". Historias no coitales con Nano Stern; Esperanza; señora de 146 años. Cierre: "si Nano Stern no me demanda". Gilda. |
 
-## Ideas sin emitir (banco)
+## Ideas sin emitir (banco; las no usadas en la T2 van a la T3)
 Detalle en `originales/ideas-sin-emitir/` y evaluación en `temporada-2/plan.md`.
 - Noche de Cucharitas (2003, Anthoine Vera, Radio Amorosa 91.1)
 - La historia secreta del EJE (plantado en T3)
@@ -23,11 +23,11 @@ Detalle en `originales/ideas-sin-emitir/` y evaluación en `temporada-2/plan.md`
 - Radio Getsemaní (Antonio en radio católica, por plata)
 - Positivismo 2 (el tipo que tiene demasiada calma y saca de quicio a Antonio; quedó en el guion del T5)
 
-## Temporada 2
+## Temporada 2 · hilo "La demanda"
 | Tomo | Título | Archivo | Estado | Estreno radio |
 |---|---|---|---|---|
-| 8 | — | — | Premisa | — |
-| 9 | — | — | — | — |
-| 10 | — | — | — | — |
-| 11 | — | — | — | — |
-| 12 | — | — | — | — |
+| 8 | Ultrasolo | temporada-2/tomo-08-ultrasolo.md | Premisa | dom 17-01-2027 20:00 |
+| 9 | Noche de Cucharitas | — | — | dom 07-02-2027 20:00 |
+| 10 | Conversatorio en Collipulli | — | — | dom 28-02-2027 20:00 |
+| 11 | Banksy | — | — | dom 21-03-2027 20:00 |
+| 12 | La historia secreta del EJE | — | — | dom 11-04-2027 20:00 |

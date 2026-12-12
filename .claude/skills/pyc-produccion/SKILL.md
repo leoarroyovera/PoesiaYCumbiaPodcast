@@ -27,5 +27,5 @@ Parte de un **Guion Final** aprobado en `temporada-2/tomo-NN-slug.md` (lo escrib
 ## Herramientas locales
 - ffmpeg: `C:/Users/Usuario/Downloads/Utils/ffmpeg/ffmpeg` (no está en el PATH).
 - Transcribir: `python herramientas/transcribir.py <audio o carpeta> <salida>` (genera `[mm:ss] texto`).
-- faster-whisper está instalado. CUDA no carga (falta `cublas64_12.dll`): usa `device="cpu"`, modelo `small`, `compute_type="int8"`. Decodifica el audio con ffmpeg a float32 mono de 16 kHz y pásale el arreglo (la versión instalada de PyAV choca con faster-whisper al abrir el archivo directo).
+- faster-whisper está instalado. El script intenta GPU (CUDA, `int8_float16`) y cae a CPU si no puede; para la GPU en Windows hacen falta `pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"`. `--cpu` fuerza CPU.
 - Los audios y videos no van al repo (ver `.gitignore`).
